@@ -1,0 +1,45 @@
+# Python/cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Large benchmark/data files
+benchmarks/**/*.zip
+benchmarks/**/*.tar
+benchmarks/**/*.tar.gz
+benchmarks/**/*.tgz
+benchmarks/**/*.png
+benchmarks/**/*.jpg
+benchmarks/**/*.jpeg
+benchmarks/**/*.webp
+benchmarks/**/images/
+benchmarks/**/images_unique/
+benchmarks/**/data/
+
+# Generated outputs and runtime artifacts
+results/**/*.json
+results/**/*.jsonl
+results/**/*.csv
+results/**/*.log
+results/**/*.pid
+results/**/*.pt
+results/**/*.pth
+results/**/*.safetensors
+logs/
+kernel_meta/
+fusion_result.json
+
+# Model/checkpoint artifacts
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+output_lora_*/
