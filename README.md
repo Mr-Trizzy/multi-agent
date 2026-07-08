@@ -1,19 +1,23 @@
 # Multi-Agent Aggregate
 
-This project studies multi-agent aggregation and reliability modeling for multimodal event forecasting.
+This project studies multi-agent aggregation and reliability modeling across multimodal behavioral prediction benchmarks.
 
 ## Directory Layout
 
 ```text
 benchmarks/
-  taxipro/                     TAXI-PRO JSON benchmark data
+  webpage_likability/          Web aesthetics screenshots and human ratings
+  tweet_engagement/            Content Behavior Corpus / tweet-like engagement data
+  lambda_ad_memorability/      Ad memorability metadata
+  ad_ctr_prediction/           Placeholder for Ad CTR data if a public source is found
 methods/
-  reliability_mvp/             Lightweight reliability / EM / learnability MVPs
-  multi_agent_aggregator/      Future Qwen/VLM multi-agent aggregation methods
+  webpage_likability/          Main benchmark: generation, aggregators, summaries
+  content_behavior_corpus/     CBC generation and aggregation experiments
+  lambda_ad_memorability/      LAMBDA generation and MVP evaluation
 third_party/
   MM-TPP/                      Clean copy of the official MM-TPP implementation
 results/
-  taxipro/                     TAXI-PRO experiment outputs
+  README.md                    Reserved for cross-benchmark summaries
 docs/
   papers/                      Relevant papers
   notes/                       Project notes and experiment interpretation
@@ -22,23 +26,28 @@ scripts/                       Stable entry scripts
 
 ## Current Status
 
-- TAXI-PRO JSON data and map-patch images are available under `benchmarks/taxipro`.
-- The first MVP shows TAXI-PRO is much more learnable than DanmakuTPP for reliability aggregation.
-- The DanmakuTPP-heavy old workspace has been retired.
+- Each active benchmark keeps its own generation scripts, raw agent outputs, aggregation code, and summaries under `methods/<benchmark>/`.
+- `webpage_likability` is the current main line because its multi-agent oracle and learned aggregation results are strongest.
+- `content_behavior_corpus` and `lambda_ad_memorability` are exploratory transfer benchmarks.
+- Old DanmakuTPP and TAXI-PRO workspaces have been retired from this repo.
 
-## Current MVP Result
+## Method Layout
 
-Full 2000-driver JSON MVP:
+Within each mature benchmark directory:
 
-| Split | Type Vote | Type EM | Type Linear | Type Oracle | Time Trans RMSE | Time Ridge RMSE |
-|---|---:|---:|---:|---:|---:|---:|
-| train | 0.4054 | 0.7728 | 0.7805 | 0.8321 | 0.3320 | 0.3302 |
-| dev | 0.4054 | 0.7661 | 0.7737 | 0.8269 | 0.3381 | 0.3377 |
-| test | 0.4065 | 0.7658 | 0.7729 | 0.8299 | 0.3140 | 0.3136 |
+```text
+methods/<benchmark>/
+  scripts/                     Benchmark-specific generation and evaluation scripts
+  data_outputs/                Cached raw agent outputs and small smoke/MVP outputs
+  aggregators/                 Aggregation and reliability modeling methods
+  summaries/                   Result tables and experiment notes
+```
 
-## Next Method Direction
+`webpage_likability/aggregators/` is organized by method family:
 
-1. Build real multi-agent predictors for TAXI-PRO.
-2. Estimate per-agent reliability with EM / confusion modeling.
-3. Train aggregator/router modules on agent outputs plus event context.
-4. Add visual map patches after the JSON-only pipeline is stable.
+```text
+01_oracle/                     Mean, best single agent, oracle upper bounds
+02_math_aggregators/           Calibration, routers, cross-attention style aggregators
+03_agent_modeling/             EM and reliability modeling methods
+04_llm_finetuning/             VLM/LLM judge and LoRA experiments
+```

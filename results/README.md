@@ -2,8 +2,6 @@
 
 Experiment outputs are grouped by benchmark and method.
 
-Current:
+Most active outputs now live next to their benchmark-specific method code under `methods/<benchmark>/data_outputs/`, `methods/<benchmark>/aggregators/*/result/`, and `methods/<benchmark>/summaries/`.
 
-- `taxipro/mvp_json/`: JSON-only TAXI-PRO learnability MVP results.
-
-Do not place raw model checkpoints in this directory unless they are small aggregator weights. Large model outputs should be placed in a named subdirectory with a README.
+Use this directory only for cross-benchmark summary artifacts or final exported tables. Do not place raw model checkpoints here unless they are small aggregator weights.

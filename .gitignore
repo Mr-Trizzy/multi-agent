@@ -9,19 +9,29 @@ __pycache__/
 .venv/
 venv/
 env/
+.secrets/
 
 # Large benchmark/data files
+benchmarks/webpage_likability/website-aesthetics-datasets/
+benchmarks/tweet_engagement/content-behavior-corpus/
 benchmarks/**/*.zip
 benchmarks/**/*.tar
 benchmarks/**/*.tar.gz
 benchmarks/**/*.tgz
+benchmarks/**/*.jsonl
 benchmarks/**/*.png
 benchmarks/**/*.jpg
 benchmarks/**/*.jpeg
 benchmarks/**/*.webp
+benchmarks/**/*.mp4
+benchmarks/**/*.mov
+benchmarks/**/*.avi
+benchmarks/**/*.csv
 benchmarks/**/images/
 benchmarks/**/images_unique/
 benchmarks/**/data/
+benchmarks/**/raw/
+benchmarks/**/videos/
 
 # Generated outputs and runtime artifacts
 results/**/*.json
@@ -32,9 +42,23 @@ results/**/*.pid
 results/**/*.pt
 results/**/*.pth
 results/**/*.safetensors
+methods/**/data_outputs/
+methods/**/aggregators/**/result/
 logs/
 kernel_meta/
 fusion_result.json
+
+# Local paper PDFs and downloaded references
+docs/**/*.pdf
+
+# Experiment outputs
+experiments/**/*.json
+experiments/**/*.jsonl
+methods/**/experiments/
+methods/**/*.jsonl
+methods/**/*.log
+methods/**/aggregators/**/*.json
+methods/**/aggregators/**/*results*/
 
 # Model/checkpoint artifacts
 *.ckpt
